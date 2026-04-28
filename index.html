@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f172a" />
+<title>Exercise Tracker</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <h1>Exercise Tracker</h1>
+    <p class="tagline">Simple. Sustainable. 280 → 200.</p>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="today" role="tab">Today</button>
+    <button class="tab" data-tab="history" role="tab">History</button>
+    <button class="tab" data-tab="progress" role="tab">Progress</button>
+    <button class="tab" data-tab="plan" role="tab">Plan</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TODAY -->
+  <section id="tab-today" class="tab-panel active">
+    <div class="row">
+      <label for="entryDate">Date</label>
+      <input type="date" id="entryDate" />
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Today's plan</h2>
+        <span id="plannedDay" class="pill"></span>
+      </div>
+      <p id="plannedDetail" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>Body weight</h2>
+      <div class="row">
+        <input type="number" id="bodyWeight" inputmode="decimal" step="0.1" placeholder="lbs" />
+        <button id="saveWeight" class="primary">Save</button>
+      </div>
+      <p id="weightStatus" class="muted small"></p>
+    </div>
+
+    <div class="card">
+      <h2>Steps</h2>
+      <div class="row">
+        <input type="number" id="steps" inputmode="numeric" placeholder="e.g. 8200" />
+        <button id="saveSteps" class="primary">Save</button>
+      </div>
+      <p class="muted small">Target: 7,000–10,000/day</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2>Workout</h2>
+        <select id="workoutType" aria-label="Workout type">
+          <option value="">— Rest / no lift —</option>
+          <option value="A">Strength A</option>
+          <option value="B">Strength B</option>
+          <option value="walk">Walk</option>
+          <option value="light">Light activity</option>
+        </select>
+      </div>
+
+      <div id="exerciseList"></div>
+
+      <div class="row end">
+        <button id="saveWorkout" class="primary">Save workout</button>
+      </div>
+      <p id="workoutStatus" class="muted small"></p>
+    </div>
+
+    <div class="card">
+      <h2>Notes</h2>
+      <textarea id="notes" rows="3" placeholder="How did it feel? Soreness, sleep, energy..."></textarea>
+      <div class="row end">
+        <button id="saveNotes" class="primary">Save notes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="tab-history" class="tab-panel">
+    <div class="card">
+      <div class="card-head">
+        <h2>History</h2>
+        <button id="exportData" class="link">Export JSON</button>
+      </div>
+      <div id="historyList" class="history"></div>
+    </div>
+    <div class="card danger-zone">
+      <h2>Data</h2>
+      <div class="row">
+        <input type="file" id="importFile" accept="application/json" />
+        <button id="importData">Import</button>
+      </div>
+      <div class="row">
+        <button id="clearData" class="danger">Clear all data</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="tab-progress" class="tab-panel">
+    <div class="card">
+      <h2>Body weight</h2>
+      <p id="weightSummary" class="muted small"></p>
+      <canvas id="weightChart" width="600" height="240"></canvas>
+    </div>
+    <div class="card">
+      <h2>Strength progression</h2>
+      <p class="muted small">Best top set per exercise (weight × reps).</p>
+      <div id="strengthList"></div>
+    </div>
+    <div class="card">
+      <h2>This week</h2>
+      <div id="weekSummary" class="week-summary"></div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="tab-plan" class="tab-panel">
+    <div class="card">
+      <h2>Weekly schedule</h2>
+      <ul class="schedule">
+        <li><b>Mon</b> – Strength A</li>
+        <li><b>Tue</b> – Walk</li>
+        <li><b>Wed</b> – Strength B</li>
+        <li><b>Thu</b> – Walk</li>
+        <li><b>Fri</b> – Strength A</li>
+        <li><b>Sat</b> – Optional light activity</li>
+        <li><b>Sun</b> – Rest</li>
+      </ul>
+      <p class="muted small">Next week alternates B/A/B.</p>
+    </div>
+
+    <div class="card">
+      <h2>Workout A</h2>
+      <ul class="ex-list">
+        <li>Squats (bodyweight → goblet → barbell) — 3×8</li>
+        <li>Push-ups (incline if needed) — 3×8–12</li>
+        <li>Dumbbell rows — 3×10</li>
+        <li>Plank — 3×20–40 sec</li>
+        <li>Optional: Dumbbell curls — 2×12</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Workout B</h2>
+      <ul class="ex-list">
+        <li>Dumbbell Romanian deadlifts — 3×8–10</li>
+        <li>Overhead dumbbell press — 3×8</li>
+        <li>Lat pulldown / assisted pull-ups — 3×8–10</li>
+        <li>Step-ups or lunges — 3×8 each leg</li>
+        <li>Side plank — 3×15–30 sec</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Progression rule</h2>
+      <p>Each week add <b>+5 lbs</b> OR <b>+1–2 reps</b> per set. Leave 2–3 reps in the tank for the first 2–3 weeks.</p>
+    </div>
+
+    <div class="card">
+      <h2>Nutrition target</h2>
+      <ul class="ex-list">
+        <li>Protein ~180–200 g/day</li>
+        <li>Moderate calorie deficit (no crash diet)</li>
+        <li>Lean meats, eggs, Greek yogurt, vegetables, simple carbs</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Goal</h2>
+      <p>Primary: Lose fat (280 → 200). 1–2 lbs/week. ~8–12 months.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="muted small">Local-only. Data stored in your browser.</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
